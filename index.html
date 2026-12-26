@@ -3,56 +3,857 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Intronic Labs | Electronics design and development</title>
-  <meta name="description" content="PCB design, embedded firmware and electronic product development.">
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>Intronic Labs — Electronics Engineering, PCB Design &amp; Embedded Systems</title>
+  <meta name="description" content="Intronic Labs is an electronics engineering and technology company specializing in multi-layer PCB design, circuit engineering, embedded systems, IoT devices, prototyping, reverse engineering, and complete electronic product development.">
+  <meta name="keywords" content="PCB design, electronics engineering, embedded systems, IoT hardware, circuit design, prototyping, reverse engineering, hardware development, STM32, ESP32, Intronic Labs">
+  <meta name="theme-color" content="#06090f">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Intronic Labs — Electronics Engineering &amp; Product Development">
+  <meta property="og:description" content="From concept and circuit design through multi-layer PCB development, embedded firmware, prototyping, and production-ready electronic products.">
+  <meta property="og:image" content="assets/images/project-industrial-gateway.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Intronic Labs — Precision Electronics Engineering">
+  <meta name="twitter:description" content="End-to-end PCB design, embedded systems, IoT hardware, and electronic product development.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Intronic Labs",
+    "description": "Electronics engineering and technology company specializing in electronic hardware design, PCB development, embedded systems, IoT solutions, prototyping, and complete electronic product development.",
+    "email": "mailto:chiranjeeva8@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "LK"
+    },
+    "areaServed": "Worldwide",
+    "knowsAbout": [
+      "PCB Design",
+      "Electronic Circuit Design",
+      "Embedded Systems",
+      "IoT Hardware",
+      "Rapid Prototyping",
+      "Reverse Engineering",
+      "Electronic Product Development"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header>
-    <a class="logo" href="#">Intronic Labs</a>
-    <button id="menu" aria-expanded="false">Menu</button>
-    <nav id="nav">
-      <a href="#services">Services</a>
-      <a href="#process">How we work</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================================
+       Header / Navigation
+  ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Intronic Labs Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="9" fill="#09111e" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5"/>
+          <path d="M10 14h6l4 4h10M10 26h10l4-4h6M20 9v22" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="14" r="2.2" fill="#38bdf8"/>
+          <circle cx="30" cy="18" r="2.2" fill="#e0a458"/>
+          <circle cx="10" cy="26" r="2.2" fill="#818cf8"/>
+          <circle cx="30" cy="22" r="2.2" fill="#22d3ee"/>
+          <rect x="16" y="16" width="8" height="8" rx="1.8" fill="#06090f" stroke="#f1f5f9" stroke-width="1.5"/>
+        </svg>
+        <div>Intronic <span>Labs</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#products">Products</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#contact">
+          Start a Project
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>Your idea, built into working electronics</h1>
-      <p>We design circuit boards, write firmware and turn prototypes into products.</p>
-      <a class="button" href="#contact">Start a project</a>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" aria-hidden="true">
+    <a href="#about">About Us</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects &amp; Portfolio</a>
+    <a href="#products">Products</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-primary" href="#contact">Start a Project</a>
+  </nav>
+
+  <main id="main">
+    <!-- ===================================================================
+         1. Hero Section
+    ==================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/images/project-motor-controller.jpg" alt="" fetchpriority="high" width="1600" height="900">
+      </div>
+
+      <!-- Subtle animated PCB trace accent graphic -->
+      <svg class="hero-traces" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <g stroke="#22d3ee" stroke-opacity="0.16" stroke-width="1.2">
+          <path d="M0 210 H190 L240 260 H420"/>
+          <path d="M1440 160 H1180 L1120 220 H880 L830 270 H720"/>
+          <path d="M1440 520 H1210 L1150 460 H940"/>
+          <path d="M80 650 H320 L380 590 H560"/>
+          <circle cx="420" cy="260" r="4" fill="#06090f" stroke="#22d3ee"/>
+          <circle cx="720" cy="270" r="4" fill="#06090f" stroke="#38bdf8"/>
+          <circle cx="940" cy="460" r="4" fill="#06090f" stroke="#818cf8"/>
+          <circle cx="560" cy="590" r="4" fill="#06090f" stroke="#e0a458"/>
+        </g>
+        <path class="trace-pulse" d="M1440 160 H1180 L1120 220 H880 L830 270 H720" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+        <path class="trace-pulse-2" d="M1440 520 H1210 L1150 460 H940" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-status">
+            <span class="dot-live" aria-hidden="true"></span>
+            ELECTRONICS ENGINEERING &amp; PRODUCT R&amp;D
+          </div>
+          <h1>Engineering <span class="text-gradient">Precision Hardware</span> From Concept to Production</h1>
+          <p class="hero-subtitle">
+            Intronic Labs designs high-reliability circuit boards, embedded firmware, connected IoT devices, and turnkey electronic products — built with discipline for global innovators and industrial leaders.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">
+              Explore Our Work
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact">Start a Project</a>
+          </div>
+          <div class="hero-tags">
+            <span>Multi-Layer PCB Design</span>
+            <span>Embedded Firmware</span>
+            <span>IoT &amp; Wireless RF</span>
+            <span>Turnkey Product Development</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-metrics">
+        <div class="metrics-bar">
+          <div class="metric-item">
+            <div class="metric-value">Concept <span>→</span> Product</div>
+            <div class="metric-label">Full lifecycle schematic, PCB, firmware &amp; enclosure delivery</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">2–8<span>+</span> Layer</div>
+            <div class="metric-label">Controlled-impedance, mixed-signal &amp; heavy-copper PCBs</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">DFM <span>/</span> DFA</div>
+            <div class="metric-label">IPC-aligned layouts engineered for clean manufacturing</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">Global <span>R&amp;D</span></div>
+            <div class="metric-label">Based in Sri Lanka, supporting teams across worldwide markets</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="services">
-      <h2>Services</h2>
-      <dl>
-        <div><dt>PCB design</dt><dd>Schematics, board layout and manufacturing files.</dd></div>
-        <div><dt>Embedded firmware</dt><dd>Code for microcontrollers such as STM32 and ESP32.</dd></div>
-        <div><dt>Product development</dt><dd>From first concept to a tested prototype.</dd></div>
-      </dl>
+    <!-- ===================================================================
+         2. About Us
+    ==================================================================== -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="corner-frame">
+              <div class="about-frame">
+                <img src="assets/images/about-lab.jpg" alt="Intronic Labs electronics engineering bench with stereo microscope, custom black PCB, and oscilloscope" loading="lazy" width="1280" height="720">
+                <div class="about-callout">
+                  <div>
+                    <strong>Bench-First Engineering</strong>
+                    <small>VALIDATION • BRING-UP • RELIABILITY</small>
+                  </div>
+                  <span class="badge badge--cyan">R&amp;D LAB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-body reveal reveal-delay-1">
+            <span class="eyebrow">About Intronic Labs</span>
+            <h2>Built to turn complex ideas into dependable physical hardware</h2>
+            <p class="section-lead">
+              Intronic Labs is an electronics engineering and technology company focused on designing robust, manufacturable hardware for startups, industrial OEMs, and research teams. Every board we route and every line of firmware we write is guided by signal integrity, thermal discipline, and real-world serviceability.
+            </p>
+            <p>
+              Headquartered in Sri Lanka and built for international collaboration, we combine deep technical execution with clear documentation — giving clients complete IP ownership and a smooth bridge from lab prototype to scalable electronics manufacturing.
+            </p>
+
+            <div class="vision-mission">
+              <div class="vm-card">
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                  Our Vision
+                </h3>
+                <p>To become a globally trusted electronics engineering and hardware product company powering intelligent industrial, commercial, and connected technologies.</p>
+              </div>
+              <div class="vm-card">
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Our Mission
+                </h3>
+                <p>To deliver precision-engineered circuits, resilient embedded systems, and turnkey hardware solutions that accelerate our clients’ path to market.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="values-strip reveal">
+          <div class="value-item">
+            <span class="value-index">01 // PRECISION</span>
+            <h4>First-Pass Accuracy</h4>
+            <p>Thorough schematic reviews, stackup modeling, and DRC discipline minimize costly respins.</p>
+          </div>
+          <div class="value-item">
+            <span class="value-index">02 // RELIABILITY</span>
+            <h4>Field-Ready Design</h4>
+            <p>Surge protection, thermal margin, and industrial derating built in from day one.</p>
+          </div>
+          <div class="value-item">
+            <span class="value-index">03 // OWNERSHIP</span>
+            <h4>Clean IP Handover</h4>
+            <p>Version-controlled EDA files, verified BOMs, Gerbers, and firmware ready for your fab.</p>
+          </div>
+          <div class="value-item">
+            <span class="value-index">04 // GROWTH</span>
+            <h4>Built to Scale</h4>
+            <p>Structured for expansion into turnkey manufacturing, proprietary products, and global OEM supply.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="process">
-      <h2>How we work</h2>
-      <ol>
-        <li>Tell us what you need the device to do.</li>
-        <li>We agree on the scope, cost and timeline.</li>
-        <li>We design, build and test a prototype.</li>
-        <li>You get the finished files and support.</li>
-      </ol>
+    <!-- ===================================================================
+         3. Services (All 8 Requested Core Services)
+    ==================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Engineering Services</span>
+            <h2>End-to-end electronics engineering under one roof</h2>
+            <p class="section-lead">Engage us for a single PCB revision, custom embedded firmware, or full product development from initial specification to manufacturing handoff.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#contact">Discuss Your Scope</a>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v6l3 3h9"/><path d="M3 15h6l3-3"/><circle cx="15" cy="17" r="1.5"/></svg>
+            </div>
+            <h3>PCB Design &amp; Development</h3>
+            <p>High-density multi-layer, rigid, flex, and heavy-copper PCB layouts engineered for impedance control, low EMI, and high-yield assembly.</p>
+            <ul class="chip-list">
+              <li class="chip">2–8+ Layers</li>
+              <li class="chip">High-Speed</li>
+              <li class="chip">Gerber / ODB++</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="PCB Design & Development">Request quote →</a>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h8"/></svg>
+            </div>
+            <h3>Electronic Circuit Design</h3>
+            <p>Analog front-ends, mixed-signal instrumentation, precision sensing, SMPS power supplies, battery charging, and robust protection circuits.</p>
+            <ul class="chip-list">
+              <li class="chip">Analog &amp; Digital</li>
+              <li class="chip">Power SMPS</li>
+              <li class="chip">SPICE Sim</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="Electronic Circuit Design">Request quote →</a>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg>
+            </div>
+            <h3>Embedded Systems</h3>
+            <p>Deterministic bare-metal and RTOS firmware, custom peripheral drivers, bootloaders, and low-power optimization for modern microcontrollers.</p>
+            <ul class="chip-list">
+              <li class="chip">STM32 / ESP32</li>
+              <li class="chip">FreeRTOS</li>
+              <li class="chip">C / C++</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="Embedded Systems Development">Request quote →</a>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card reveal reveal-delay-3">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </div>
+            <h3>Hardware Engineering</h3>
+            <p>System architecture, component sourcing, lifecycle/cost BOM optimization, thermal management, and EMC-aware compliance preparation.</p>
+            <ul class="chip-list">
+              <li class="chip">BOM Costing</li>
+              <li class="chip">Thermal / EMC</li>
+              <li class="chip">Architecture</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="Hardware Engineering">Request quote →</a>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+            </div>
+            <h3>IoT Solutions</h3>
+            <p>Connected sensor nodes, industrial gateways, wireless RF layout, secure MQTT/TLS telemetry, OTA pipelines, and cloud-ready hardware integration.</p>
+            <ul class="chip-list">
+              <li class="chip">LoRaWAN / BLE</li>
+              <li class="chip">Wi-Fi / LTE-M</li>
+              <li class="chip">Secure OTA</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="IoT Solutions">Request quote →</a>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Rapid Prototyping</h3>
+            <p>Fast PCB fabrication coordination, fine-pitch SMT assembly, first-article board bring-up, debugging, and 3D-printed enclosure fit checks.</p>
+            <ul class="chip-list">
+              <li class="chip">SMT Bring-Up</li>
+              <li class="chip">Bench Debug</li>
+              <li class="chip">Enclosure CAD</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="Prototyping">Request quote →</a>
+          </article>
+
+          <!-- Service 7 -->
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            </div>
+            <h3>Reverse Engineering</h3>
+            <p>Reconstruction of legacy circuit boards without documentation, schematic capture, obsolete IC replacement, and drop-in modern redesigns.</p>
+            <ul class="chip-list">
+              <li class="chip">Netlist Trace</li>
+              <li class="chip">EOL Migration</li>
+              <li class="chip">Drop-In Fit</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="Reverse Engineering">Request quote →</a>
+          </article>
+
+          <!-- Service 8 -->
+          <article class="service-card reveal reveal-delay-3">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>Complete Product Dev</h3>
+            <p>Turnkey concept-to-production engineering uniting electronics, embedded software, mechanical enclosure design, test jigs, and manufacturing support.</p>
+            <ul class="chip-list">
+              <li class="chip">Concept → Fab</li>
+              <li class="chip">Test Fixtures</li>
+              <li class="chip">DFM Package</li>
+            </ul>
+            <a class="service-link" href="#contact" data-prefill-service="Complete Electronic Product Development">Request quote →</a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Send us a short description of your project.</p>
-      <a class="button" href="mailto:chiranjeeva8@gmail.com?subject=Project%20enquiry">Email us</a>
+    <!-- ===================================================================
+         4. Projects / Portfolio (Driven by data/projects.js)
+    ==================================================================== -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Selected Portfolio</span>
+            <h2>Hardware engineered for demanding real-world environments</h2>
+            <p class="section-lead">Explore representative PCB designs, power electronics platforms, wireless IoT nodes, and reverse-engineered industrial systems. Click any project for full specifications and deliverables.</p>
+          </div>
+          <div class="filter-bar" id="projectFilters" role="group" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated dynamically from data/projects.js -->
+        </div>
+        <noscript>
+          <p style="margin-top:1.5rem;">Enable JavaScript to browse the interactive portfolio gallery, or <a href="#contact" style="color:var(--cyan);">contact us</a> for our PDF engineering portfolio.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. Products (Driven by data/products.js — Easy to Expand)
+    ==================================================================== -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Intronic Labs Hardware</span>
+            <h2>Proprietary electronic modules &amp; lab instruments</h2>
+            <p class="section-lead">In addition to custom engineering services, we develop our own modular hardware platforms designed for rapid OEM integration, industrial telemetry, and R&amp;D bench workflows.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#contact" data-prefill-service="Product Order / Evaluation Unit">Request Product Catalog</a>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated dynamically from data/products.js -->
+        </div>
+
+        <div class="expansion-banner reveal">
+          <div>
+            <h4>Custom OEM Variants &amp; Volume Manufacturing</h4>
+            <p>Need custom firmware pre-flashed, private-label enclosures, or a carrier board built around IL-Core S3? Our catalog architecture is built to scale into direct hardware sales and global fulfillment.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="#contact" data-prefill-service="Product Order / Evaluation Unit">
+            Inquire About OEM
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. Capabilities (Interactive Tabs)
+    ==================================================================== -->
+    <section class="section section-alt" id="capabilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Technical Capabilities</span>
+          <h2>Tools, workflow &amp; validation discipline behind every build</h2>
+          <p class="section-lead">Consistent engineering outcomes require structured design processes, industry-standard EDA toolchains, and thorough bench validation prior to production release.</p>
+        </div>
+
+        <div class="cap-tabs reveal" role="tablist" aria-label="Capabilities sections">
+          <button class="cap-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-process" data-tab="panel-process">
+            Development Process
+          </button>
+          <button class="cap-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-tools" data-tab="panel-tools">
+            Tools &amp; Technologies
+          </button>
+          <button class="cap-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-testing" data-tab="panel-testing">
+            Testing &amp; Quality
+          </button>
+        </div>
+
+        <!-- Tab 1: Process -->
+        <div class="cap-panel is-active" id="panel-process" role="tabpanel">
+          <div class="process-track">
+            <div class="process-step">
+              <span class="step-num">01</span>
+              <h3>Discovery &amp; Spec</h3>
+              <p>Requirements capture, power/size constraints, target BOM cost, compliance goals, and milestone scope agreement.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">02</span>
+              <h3>Architecture &amp; Schematic</h3>
+              <p>System block diagrams, silicon selection, SPICE simulation, complete schematic capture, and formal design review.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">03</span>
+              <h3>PCB Layout &amp; DFM</h3>
+              <p>Impedance-controlled multi-layer routing, thermal vias, copper pours, 3D mechanical checks, and fab-ready Gerbers.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">04</span>
+              <h3>Prototype &amp; Firmware</h3>
+              <p>SMT assembly coordination, power-rail smoke tests, driver development, RTOS integration, and hardware debugging.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">05</span>
+              <h3>Validation &amp; Handoff</h3>
+              <p>Functional verification, burn-in checks, test-jig specs, version-controlled source files, and production support.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Tools -->
+        <div class="cap-panel" id="panel-tools" role="tabpanel" hidden>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <h3>ECAD, PCB &amp; Simulation</h3>
+              <p>Production-grade schematic, layout, and analog simulation environments.</p>
+              <ul class="cap-list">
+                <li>Altium Designer &amp; KiCad EDA</li>
+                <li>High-speed differential &amp; impedance routing</li>
+                <li>LTspice circuit &amp; transient simulation</li>
+                <li>IPC-2221 / IPC-7351 footprint standards</li>
+                <li>Panelization, ODB++, STEP &amp; IPC-2581 output</li>
+              </ul>
+            </div>
+            <div class="cap-card">
+              <h3>Embedded &amp; Wireless Stack</h3>
+              <p>Modern MCU families, real-time OS architectures, and RF protocols.</p>
+              <ul class="cap-list">
+                <li>STM32 (F4 / G4 / H7 / WL), ESP32, nRF52, RP2040</li>
+                <li>FreeRTOS, Zephyr, ESP-IDF, bare-metal C/C++</li>
+                <li>LoRaWAN, BLE 5.x, Wi-Fi, LTE-M / NB-IoT, CAN-FD</li>
+                <li>MQTT / TLS, Modbus RTU/TCP, USB, SPI, I²C, UART</li>
+                <li>Encrypted bootloaders &amp; OTA firmware updates</li>
+              </ul>
+            </div>
+            <div class="cap-card">
+              <h3>Mechanical &amp; Workflow</h3>
+              <p>ECAD/MCAD alignment and repeatable engineering documentation.</p>
+              <ul class="cap-list">
+                <li>Fusion 360 &amp; SolidWorks STEP co-design</li>
+                <li>Enclosure prototyping &amp; CNC-ready CAD</li>
+                <li>Git-based version control &amp; release tagging</li>
+                <li>Structured BOM lifecycle &amp; alternate sourcing</li>
+                <li>Automated manufacturing &amp; assembly packs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Testing -->
+        <div class="cap-panel" id="panel-testing" role="tabpanel" hidden>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <h3>Electrical Bench Bring-Up</h3>
+              <p>Systematic power, timing, and digital interface characterization.</p>
+              <ul class="cap-list">
+                <li>Digital oscilloscope ripple &amp; transient capture</li>
+                <li>Logic analyzer decoding (SPI, I²C, CAN, UART)</li>
+                <li>Inrush, brownout &amp; short-circuit latch tests</li>
+                <li>Low-power deep-sleep µA profiling</li>
+              </ul>
+            </div>
+            <div class="cap-card">
+              <h3>Thermal &amp; Signal Review</h3>
+              <p>Proactive validation against real load conditions before pilot runs.</p>
+              <ul class="cap-list">
+                <li>Full-load thermal rise &amp; derating checks</li>
+                <li>MOSFET gate-drive &amp; snubber ringing analysis</li>
+                <li>Analog noise floor &amp; crosstalk evaluation</li>
+                <li>Creepage/clearance isolation audit</li>
+              </ul>
+            </div>
+            <div class="cap-card">
+              <h3>EMC &amp; Production Readiness</h3>
+              <p>Engineering boards to pass compliance labs and scale cleanly.</p>
+              <ul class="cap-list">
+                <li>Grounding, return-path &amp; ESD hardening reviews</li>
+                <li>DFM / DFA checks with fabrication houses</li>
+                <li>Pogo-pin functional test jig design</li>
+                <li>End-of-line firmware flashing procedures</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tech-stack-bar reveal">
+          <span class="tech-stack-label">Core Ecosystem</span>
+          <div class="tech-pills">
+            <span class="tech-pill">Altium Designer</span>
+            <span class="tech-pill">KiCad</span>
+            <span class="tech-pill">STM32</span>
+            <span class="tech-pill">ESP32</span>
+            <span class="tech-pill">nRF52</span>
+            <span class="tech-pill">FreeRTOS</span>
+            <span class="tech-pill">LoRaWAN</span>
+            <span class="tech-pill">CAN-FD</span>
+            <span class="tech-pill">LTspice</span>
+            <span class="tech-pill">Fusion 360</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Mid-Page CTA Band
+    ==================================================================== -->
+    <section class="section" style="padding-bottom:0;">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Have a hardware concept ready for engineering?</h2>
+            <p>Share your requirements, block diagram, or legacy board details — we’ll respond with a clear technical approach, scope estimate, and timeline.</p>
+          </div>
+          <div class="cta-band-actions">
+            <a class="btn btn-primary" href="#contact">Get a Project Quote</a>
+            <a class="btn btn-secondary" href="#projects">Browse Case Studies</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. Contact / Get a Quote
+    ==================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Contact &amp; Get a Quote</span>
+          <h2>Let’s engineer your next electronic product</h2>
+          <p class="section-lead">Send us a brief outline of your project, target timeline, and required deliverables. We collaborate smoothly with clients locally and worldwide.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-cards">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div class="contact-item-body">
+                  <small>Direct Email</small>
+                  <a href="mailto:chiranjeeva8@gmail.com">chiranjeeva8@gmail.com</a>
+                </div>
+                <button class="copy-btn" type="button" id="copyEmailBtn" data-email="chiranjeeva8@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="contact-item-body">
+                  <small>Phone / Consultation</small>
+                  <span>Scheduled via email (WhatsApp &amp; Video Call)</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="contact-item-body">
+                  <small>Engineering Base</small>
+                  <span>Sri Lanka — Serving Worldwide (UTC+5:30)</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="contact-item-body">
+                  <small>Response Time</small>
+                  <span>Within 1 business day for technical enquiries</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="mono" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:0.8rem;">Connect With Us</p>
+              <div class="social-row">
+                <a class="social-link" href="https://github.com/tchiranjeeva" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  GitHub
+                </a>
+                <a class="social-link" href="#contact" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  LinkedIn
+                </a>
+                <a class="social-link" href="#contact" aria-label="YouTube">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.52 3.5 12 3.5 12 3.5s-7.52 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.86.56 9.38.56 9.38.56s7.52 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z"/></svg>
+                  YouTube
+                </a>
+                <a class="social-link" href="#contact" aria-label="X">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  X
+                </a>
+              </div>
+            </div>
+
+            <div class="nda-note">
+              <strong>IP Protection &amp; Confidentiality:</strong> All schematics, specifications, and product concepts you share are treated as strictly confidential. Mutual NDAs are gladly executed before detailed technical handoff.
+            </div>
+          </div>
+
+          <div class="quote-form-card reveal reveal-delay-1">
+            <h3>Start a Project / Request a Quote</h3>
+            <p>Fill out the details below and we’ll prepare a tailored engineering proposal.</p>
+
+            <form id="quoteForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="clientName">Full Name *</label>
+                  <input id="clientName" name="name" type="text" placeholder="Jane Perera" required autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                  <label for="clientEmail">Work Email *</label>
+                  <input id="clientEmail" name="email" type="email" placeholder="jane@company.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                  <label for="clientCompany">Company / Organization</label>
+                  <input id="clientCompany" name="company" type="text" placeholder="Optional" autocomplete="organization">
+                </div>
+
+                <div class="form-group">
+                  <label for="projectType">Service / Enquiry Type</label>
+                  <select id="projectType" name="projectType">
+                    <option value="Complete Electronic Product Development">Complete Electronic Product Development</option>
+                    <option value="PCB Design & Development">PCB Design &amp; Development</option>
+                    <option value="Electronic Circuit Design">Electronic Circuit Design</option>
+                    <option value="Embedded Systems Development">Embedded Systems Development</option>
+                    <option value="Hardware Engineering">Hardware Engineering</option>
+                    <option value="IoT Solutions">IoT Solutions</option>
+                    <option value="Prototyping">Rapid Prototyping</option>
+                    <option value="Reverse Engineering">Reverse Engineering</option>
+                    <option value="Product Order / Evaluation Unit">Product Order / Evaluation Unit</option>
+                    <option value="Custom Electronics Project">Custom Electronics Project</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="budget">Estimated Stage / Budget</label>
+                  <select id="budget" name="budget">
+                    <option value="To be discussed">To be discussed</option>
+                    <option value="Proof of Concept (< $2,000)">Proof of Concept (&lt; $2,000)</option>
+                    <option value="Prototype Development ($2,000 – $7,500)">Prototype Development ($2,000 – $7,500)</option>
+                    <option value="Production-Ready Hardware ($7,500 – $25,000)">Production-Ready ($7,500 – $25,000)</option>
+                    <option value="Full Turnkey Program ($25,000+)">Full Turnkey Program ($25,000+)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="timeline">Target Timeline</label>
+                  <select id="timeline" name="timeline">
+                    <option value="Flexible">Flexible</option>
+                    <option value="Urgent (2–4 weeks)">Urgent (2–4 weeks)</option>
+                    <option value="Standard (1–2 months)">Standard (1–2 months)</option>
+                    <option value="Multi-phase (3+ months)">Multi-phase (3+ months)</option>
+                  </select>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label for="projectBrief">Project Description *</label>
+                  <textarea id="projectBrief" name="brief" placeholder="Briefly describe what the device should do, key interfaces, power source, target quantities, or any existing schematics/requirements…" required></textarea>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="checkbox-row" for="ndaCheck">
+                    <input id="ndaCheck" name="nda" type="checkbox">
+                    <span>I’d like to request a mutual NDA before sharing confidential schematics or files.</span>
+                  </label>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <div class="form-submit-row">
+                    <button class="btn btn-primary" type="submit">
+                      Send Project Enquiry
+                      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                    <span class="form-hint">Prepares your brief for direct email delivery.</span>
+                  </div>
+                </div>
+              </div>
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>&copy; <span id="year"></span> Intronic Labs, Sri Lanka</footer>
-  <script src="script.js"></script>
+  <!-- =====================================================================
+       Footer
+  ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="9" fill="#09111e" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5"/>
+              <path d="M10 14h6l4 4h10M10 26h10l4-4h6M20 9v22" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="14" r="2.2" fill="#38bdf8"/>
+              <circle cx="30" cy="18" r="2.2" fill="#e0a458"/>
+              <circle cx="10" cy="26" r="2.2" fill="#818cf8"/>
+              <circle cx="30" cy="22" r="2.2" fill="#22d3ee"/>
+              <rect x="16" y="16" width="8" height="8" rx="1.8" fill="#06090f" stroke="#f1f5f9" stroke-width="1.5"/>
+            </svg>
+            <div>Intronic <span>Labs</span></div>
+          </a>
+          <p>Precision electronic hardware engineering, multi-layer PCB development, embedded firmware, IoT systems, and proprietary hardware solutions.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#projects">Projects / Portfolio</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact &amp; Quote</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">PCB Design &amp; Layout</a></li>
+            <li><a href="#services">Embedded Systems</a></li>
+            <li><a href="#services">IoT &amp; Wireless RF</a></li>
+            <li><a href="#services">Prototyping &amp; Bring-Up</a></li>
+            <li><a href="#services">Reverse Engineering</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:chiranjeeva8@gmail.com">chiranjeeva8@gmail.com</a></li>
+            <li><a href="#contact">Request a Quote</a></li>
+            <li><a href="https://github.com/tchiranjeeva" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><span style="color:var(--text-muted); font-size:0.86rem;">Sri Lanka • Worldwide Delivery</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="year"></span> Intronic Labs. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <span>Electronics Engineering &amp; Product Development</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Data files (edit these to add new projects & products anytime!) -->
+  <script src="data/projects.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

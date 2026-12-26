@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware Product | Intronic Labs</title>
+  <meta name="description" content="Proprietary electronic product, module, or hardware instrument developed by Intronic Labs.">
+  <meta name="theme-color" content="#06090f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header is-scrolled" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Intronic Labs Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="9" fill="#09111e" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5"/>
+          <path d="M10 14h6l4 4h10M10 26h10l4-4h6M20 9v22" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="14" r="2.2" fill="#38bdf8"/>
+          <circle cx="30" cy="18" r="2.2" fill="#e0a458"/>
+          <circle cx="10" cy="26" r="2.2" fill="#818cf8"/>
+          <circle cx="30" cy="22" r="2.2" fill="#22d3ee"/>
+          <rect x="16" y="16" width="8" height="8" rx="1.8" fill="#06090f" stroke="#f1f5f9" stroke-width="1.5"/>
+        </svg>
+        <div>Intronic <span>Labs</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projects">Projects</a>
+        <a class="is-active" href="index.html#products">Products</a>
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="index.html#contact">Start a Project</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" aria-hidden="true">
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#projects">Projects &amp; Portfolio</a>
+    <a href="index.html#products">Products</a>
+    <a href="index.html#capabilities">Capabilities</a>
+    <a href="index.html#contact">Contact</a>
+    <a class="btn btn-primary" href="index.html#contact">Start a Project</a>
+  </nav>
+
+  <main id="productDetailRoot"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div>&copy; <span id="year"></span> Intronic Labs. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="index.html#products">All Products</a>
+          <a href="mailto:chiranjeeva8@gmail.com">chiranjeeva8@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/products.js"></script>
+  <script src="js/product-detail.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="72%">
+      <stop offset="0%" stop-color="#0f1d32"/>
+      <stop offset="100%" stop-color="#060a12"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+
+  <!-- Blueprint frame -->
+  <rect x="28" y="28" width="904" height="544" rx="8" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1"/>
+  <path d="M28 52 L28 28 L52 28 M908 28 L932 28 L932 52 M28 548 L28 572 L52 572 M908 572 L932 572 L932 548" fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.65"/>
+
+  <!-- Metadata header -->
+  <text x="52" y="60" fill="#38bdf8" font-family="monospace" font-size="12" letter-spacing="2">CAD-REV 0.9 // ENCLOSURE CONCEPT</text>
+  <text x="908" y="60" text-anchor="end" fill="#64748b" font-family="monospace" font-size="12">IL-IOT-X100 • 92 × 64 × 28 mm</text>
+
+  <!-- Mounting flange ears -->
+  <rect x="220" y="196" width="52" height="208" rx="10" fill="#0c1524" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="688" y="196" width="52" height="208" rx="10" fill="#0c1524" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="246" cy="226" r="10" fill="#060a12" stroke="#22d3ee" stroke-width="1.5"/>
+  <circle cx="246" cy="374" r="10" fill="#060a12" stroke="#22d3ee" stroke-width="1.5"/>
+  <circle cx="714" cy="226" r="10" fill="#060a12" stroke="#22d3ee" stroke-width="1.5"/>
+  <circle cx="714" cy="374" r="10" fill="#060a12" stroke="#22d3ee" stroke-width="1.5"/>
+
+  <!-- Main CNC housing body -->
+  <rect x="268" y="156" width="424" height="288" rx="22" fill="#0a1220" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="284" y="172" width="392" height="256" rx="14" fill="#070d18" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.2"/>
+
+  <!-- Subtle internal trace hints -->
+  <g stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+    <path d="M316 218 H372 L392 238 H420"/>
+    <path d="M316 382 H368 L388 362 H420"/>
+    <path d="M644 218 H588 L568 238 H540"/>
+    <path d="M644 382 H592 L572 362 H540"/>
+  </g>
+
+  <!-- Central glowing telemetry ring -->
+  <circle cx="480" cy="300" r="88" fill="none" stroke="#1e293b" stroke-width="12"/>
+  <circle cx="480" cy="300" r="88" fill="none" stroke="url(#accent)" stroke-width="3" stroke-dasharray="390 165" filter="url(#glow)"/>
+  <circle cx="480" cy="300" r="62" fill="#0b1526" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="480" cy="300" r="30" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-dasharray="4 5" stroke-width="1.2"/>
+  <circle cx="480" cy="300" r="6" fill="#22d3ee" filter="url(#glow)"/>
+
+  <!-- Wireless waves -->
+  <g fill="none" stroke="#22d3ee" stroke-linecap="round">
+    <path d="M460 278 A28 28 0 0 1 500 278" stroke-width="1.6" stroke-opacity="0.85"/>
+    <path d="M448 265 A45 45 0 0 1 512 265" stroke-width="1.4" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- Top SMA antenna port -->
+  <rect x="464" y="122" width="32" height="34" rx="3" fill="#0c1524" stroke="#e0a458" stroke-opacity="0.8" stroke-width="1.6"/>
+  <line x1="464" y1="132" x2="496" y2="132" stroke="#e0a458" stroke-opacity="0.5"/>
+  <line x1="464" y1="142" x2="496" y2="142" stroke="#e0a458" stroke-opacity="0.5"/>
+  <line x1="480" y1="90" x2="480" y2="122" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.7"/>
+  <circle cx="480" cy="86" r="4" fill="#22d3ee"/>
+
+  <!-- Bottom I/O connectors -->
+  <rect x="372" y="444" width="68" height="22" rx="3" fill="#0c1524" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="460" y="444" width="128" height="22" rx="3" fill="#0c1524" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+  <circle cx="482" cy="455" r="3" fill="#e0a458"/><circle cx="504" cy="455" r="3" fill="#e0a458"/>
+  <circle cx="526" cy="455" r="3" fill="#e0a458"/><circle cx="548" cy="455" r="3" fill="#e0a458"/>
+  <circle cx="570" cy="455" r="3" fill="#e0a458"/>
+
+  <!-- Dimension lines -->
+  <g stroke="#64748b" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="268" y1="498" x2="692" y2="498"/>
+    <line x1="268" y1="452" x2="268" y2="508"/>
+    <line x1="692" y1="452" x2="692" y2="508"/>
+    <line x1="786" y1="156" x2="786" y2="444"/>
+    <line x1="704" y1="156" x2="796" y2="156"/>
+    <line x1="704" y1="444" x2="796" y2="444"/>
+  </g>
+  <text x="480" y="518" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">WIDTH: 92.0 MM</text>
+  <text x="802" y="304" fill="#94a3b8" font-family="monospace" font-size="12" transform="rotate(90 802 304)" text-anchor="middle">HEIGHT: 64.0 MM</text>
+
+  <!-- Callout labels -->
+  <g font-family="monospace" font-size="11" fill="#cbd5e1">
+    <line x1="504" y1="128" x2="578" y2="104" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="586" y="108">SMA RF PORT (868/915 MHz)</text>
+    <line x1="560" y1="260" x2="660" y2="128" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <text x="666" y="132" fill="#22d3ee">LED RING</text>
+    <line x1="372" y1="466" x2="318" y2="518" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="54" y="544" fill="#94a3b8">RS-485 / 4-20 mA / 9-24 V DC INPUT</text>
+    <text x="908" y="544" text-anchor="end" fill="#e0a458">STATUS: IN DEVELOPMENT</text>
+  </g>
+</svg>

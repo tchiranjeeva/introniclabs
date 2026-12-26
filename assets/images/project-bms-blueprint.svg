@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#0f1f33"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <rect x="28" y="28" width="904" height="544" rx="8" fill="none" stroke="#38bdf8" stroke-opacity="0.18"/>
+  <path d="M28 52 L28 28 L52 28 M908 28 L932 28 L932 52 M28 548 L28 572 L52 572 M908 572 L932 572 L932 548" fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.65"/>
+
+  <text x="52" y="60" fill="#38bdf8" font-family="monospace" font-size="12" letter-spacing="2">PCB LAYOUT // 4-LAYER 2OZ COPPER</text>
+  <text x="908" y="60" text-anchor="end" fill="#64748b" font-family="monospace" font-size="12">16S LiFePO4 / NMC • 2.5 kVrms ISOLATED</text>
+
+  <!-- Main PCB outline -->
+  <rect x="116" y="128" width="728" height="344" rx="14" fill="#09131e" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="144" cy="156" r="10" fill="#060911" stroke="#e0a458" stroke-width="2"/>
+  <circle cx="816" cy="156" r="10" fill="#060911" stroke="#e0a458" stroke-width="2"/>
+  <circle cx="144" cy="444" r="10" fill="#060911" stroke="#e0a458" stroke-width="2"/>
+  <circle cx="816" cy="444" r="10" fill="#060911" stroke="#e0a458" stroke-width="2"/>
+
+  <!-- High-voltage isolation milled slot -->
+  <rect x="556" y="152" width="12" height="296" rx="6" fill="#04070c" stroke="#e0a458" stroke-dasharray="6 4" stroke-width="1.3"/>
+  <text x="562" y="114" text-anchor="middle" fill="#e0a458" font-family="monospace" font-size="11">ISOLATION BARRIER</text>
+
+  <!-- 16S Balancing resistor banks -->
+  <g fill="#0f2136" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1">
+    <rect x="164" y="172" width="28" height="16" rx="2"/><rect x="200" y="172" width="28" height="16" rx="2"/>
+    <rect x="236" y="172" width="28" height="16" rx="2"/><rect x="272" y="172" width="28" height="16" rx="2"/>
+    <rect x="308" y="172" width="28" height="16" rx="2"/><rect x="344" y="172" width="28" height="16" rx="2"/>
+    <rect x="380" y="172" width="28" height="16" rx="2"/><rect x="416" y="172" width="28" height="16" rx="2"/>
+
+    <rect x="164" y="412" width="28" height="16" rx="2"/><rect x="200" y="412" width="28" height="16" rx="2"/>
+    <rect x="236" y="412" width="28" height="16" rx="2"/><rect x="272" y="412" width="28" height="16" rx="2"/>
+    <rect x="308" y="412" width="28" height="16" rx="2"/><rect x="344" y="412" width="28" height="16" rx="2"/>
+    <rect x="380" y="412" width="28" height="16" rx="2"/><rect x="416" y="412" width="28" height="16" rx="2"/>
+  </g>
+
+  <!-- Traces connecting cell channels to AFE -->
+  <g stroke="#22d3ee" stroke-opacity="0.42" stroke-width="1.3" fill="none">
+    <path d="M178 188 V228 L272 260 H322"/>
+    <path d="M214 188 V222 L280 252 H322"/>
+    <path d="M250 188 V216 L288 244 H322"/>
+    <path d="M322 188 V236 H344"/>
+    <path d="M358 188 V236"/>
+    <path d="M394 188 V236 H376"/>
+    <path d="M430 188 V244 H406"/>
+    <path d="M178 412 V372 L272 340 H322"/>
+    <path d="M214 412 V378 L280 348 H322"/>
+    <path d="M322 412 V364 H344"/>
+    <path d="M358 412 V364"/>
+    <path d="M430 412 V356 H406"/>
+  </g>
+
+  <!-- AFE IC -->
+  <rect x="312" y="250" width="112" height="100" rx="6" fill="#0d1829" stroke="#22d3ee" stroke-width="1.8" filter="url(#glow)"/>
+  <text x="368" y="294" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="13" font-weight="bold">AFE 16S</text>
+  <text x="368" y="314" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">±1.5 mV ACC</text>
+
+  <!-- Heavy shunt & MOSFET bus -->
+  <rect x="164" y="266" width="102" height="68" rx="4" fill="#181512" stroke="#e0a458" stroke-width="1.8"/>
+  <text x="215" y="296" text-anchor="middle" fill="#e0a458" font-family="monospace" font-size="11">SHUNT</text>
+  <text x="215" y="313" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">±200 A</text>
+
+  <!-- Digital Isolators bridging slot -->
+  <rect x="524" y="216" width="76" height="44" rx="4" fill="#0c192b" stroke="#818cf8" stroke-width="1.6"/>
+  <text x="562" y="242" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="10">ISO SPI</text>
+  <rect x="524" y="340" width="76" height="44" rx="4" fill="#0c192b" stroke="#818cf8" stroke-width="1.6"/>
+  <text x="562" y="366" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="10">ISO CAN</text>
+
+  <!-- Low-voltage MCU & comms domain -->
+  <rect x="646" y="238" width="96" height="96" rx="6" fill="#0d1829" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="694" y="280" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="13" font-weight="bold">MCU</text>
+  <text x="694" y="300" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">SoC / SoH</text>
+
+  <g stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4" fill="none">
+    <path d="M424 276 H480 V238 H524"/>
+    <path d="M600 238 H630 V268 H646"/>
+    <path d="M600 362 H630 V310 H646"/>
+    <path d="M742 268 H792"/>
+    <path d="M742 288 H792"/>
+    <path d="M742 308 H792"/>
+  </g>
+
+  <!-- Isolated CAN/RS-485 terminal pads -->
+  <rect x="786" y="248" width="38" height="80" rx="4" fill="#0c1a24" stroke="#34d399" stroke-width="1.5"/>
+  <circle cx="805" cy="268" r="5" fill="#060911" stroke="#34d399" stroke-width="1.5"/>
+  <circle cx="805" cy="288" r="5" fill="#060911" stroke="#34d399" stroke-width="1.5"/>
+  <circle cx="805" cy="308" r="5" fill="#060911" stroke="#34d399" stroke-width="1.5"/>
+
+  <text x="144" y="512" fill="#e0a458" font-family="monospace" font-size="11">HV PACK DOMAIN (24–67.2 V DC)</text>
+  <text x="816" y="512" text-anchor="end" fill="#34d399" font-family="monospace" font-size="11">LV ISOLATED TELEMETRY (CAN / RS-485)</text>
+  <text x="52" y="546" fill="#64748b" font-family="monospace" font-size="11">CREEPAGE SLOTS • HARDWARE OCP/OVP • &lt;150 µA SLEEP</text>
+  <text x="908" y="546" text-anchor="end" fill="#38bdf8" font-family="monospace" font-size="11">ARCHITECTURE VIEW</text>
+</svg>

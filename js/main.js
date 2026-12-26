@@ -167,16 +167,26 @@
   ------------------------------------------------------------------ */
   const projectsGrid = document.getElementById("projectsGrid");
   const projectFilters = document.getElementById("projectFilters");
+  const projectsMoreWrap = document.getElementById("projectsMoreWrap");
   const projectsData = Array.isArray(window.INTRONIC_PROJECTS)
     ? window.INTRONIC_PROJECTS
     : [];
 
-  function renderProjects(category = "All") {
+  let activeProjectFilter = "Featured";
+
+  function renderProjects(category = "Featured") {
     if (!projectsGrid) return;
-    const filtered =
-      category === "All"
-        ? projectsData
-        : projectsData.filter((p) => p.category === category);
+    activeProjectFilter = category;
+
+    let filtered;
+    if (category === "Featured") {
+      filtered = projectsData.filter((p) => p.featured);
+      if (!filtered.length) filtered = projectsData.slice(0, 6);
+    } else if (category === "All") {
+      filtered = projectsData;
+    } else {
+      filtered = projectsData.filter((p) => p.category === category);
+    }
 
     if (!filtered.length) {
       projectsGrid.innerHTML =
@@ -195,7 +205,7 @@
 
         return `
           <article class="project-card reveal ${delayClass}">
-            <a href="project.html?id=${encodeURIComponent(project.id)}" class="project-media" aria-label="View ${escapeHtml(project.title)} case study">
+            <a href="project.html?id=${encodeURIComponent(project.id)}" class="project-media project-media--pcb" aria-label="View ${escapeHtml(project.title)} case study">
               <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" loading="lazy" width="960" height="600">
               <div class="project-media-badges">
                 <span class="badge">${escapeHtml(project.category)}</span>
@@ -204,7 +214,7 @@
             </a>
             <div class="project-body">
               <div class="project-meta">
-                <span>${escapeHtml(project.clientType || "Engineering Case Study")}</span>
+                <span>${project.number ? `PROJECT ${escapeHtml(project.number)} · ` : ""}${escapeHtml(project.clientType || "Engineering Case Study")}</span>
                 <span>${escapeHtml(project.year)}</span>
               </div>
               <h3>
@@ -226,28 +236,62 @@
       })
       .join("");
 
+    // Show or hide "Show all projects" action button
+    if (projectsMoreWrap) {
+      if (category === "Featured" && projectsData.length > filtered.length) {
+        projectsMoreWrap.hidden = false;
+        projectsMoreWrap.innerHTML = `
+          <button type="button" class="btn btn-secondary" id="showAllProjectsBtn">
+            View All ${projectsData.length} Engineering Projects ${ARROW_SVG}
+          </button>`;
+        const showAllBtn = document.getElementById("showAllProjectsBtn");
+        if (showAllBtn) {
+          showAllBtn.addEventListener("click", () => {
+            if (projectFilters) {
+              projectFilters.querySelectorAll(".filter-btn").forEach((b) => {
+                b.classList.toggle("is-active", b.dataset.filter === "All");
+              });
+            }
+            renderProjects("All");
+          });
+        }
+      } else {
+        projectsMoreWrap.hidden = true;
+        projectsMoreWrap.innerHTML = "";
+      }
+    }
+
     observeReveals(projectsGrid);
     bindPrefillLinks(projectsGrid);
   }
 
   if (projectFilters && projectsGrid) {
-    const categories = ["All", ...new Set(projectsData.map((p) => p.category))];
-    projectFilters.innerHTML = categories
+    const uniqueCats = [...new Set(projectsData.map((p) => p.category))];
+    const filterList = [
+      { key: "Featured", label: `Featured (${projectsData.filter((p) => p.featured).length})` },
+      { key: "All", label: `All (${projectsData.length})` },
+      ...uniqueCats.map((c) => ({
+        key: c,
+        label: `${c} (${projectsData.filter((p) => p.category === c).length})`
+      }))
+    ];
+
+    projectFilters.innerHTML = filterList
       .map(
-        (cat, idx) =>
-          `<button type="button" class="filter-btn ${idx === 0 ? "is-active" : ""}" data-filter="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+        (item, idx) =>
+          `<button type="button" class="filter-btn ${idx === 0 ? "is-active" : ""}" data-filter="${escapeHtml(item.key)}">${escapeHtml(item.label)}</button>`
       )
       .join("");
 
     projectFilters.addEventListener("click", (event) => {
       const btn = event.target.closest(".filter-btn");
-      if (!btn) return;
+      if (!btn || btn.dataset.filter === activeProjectFilter) return;
       projectFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       renderProjects(btn.dataset.filter);
     });
 
-    renderProjects("All");
+    renderProjects("Featured");
   }
 
   /* ------------------------------------------------------------------

@@ -93,9 +93,9 @@
         </div>
 
         <div class="detail-gallery">
-          <div class="gallery-main">
-            <img id="galleryMainImg" src="${escapeHtml(gallery[0].src)}" alt="${escapeHtml(gallery[0].caption || project.title)}">
-          </div>
+          <div class="gallery-main gallery-main--contain">
+          <img id="galleryMainImg" src="${escapeHtml(gallery[0].src)}" alt="${escapeHtml(gallery[0].caption || project.title)}">
+        </div>
           <p id="galleryCaption" class="gallery-caption">${escapeHtml(gallery[0].caption || "")}</p>
           ${
             gallery.length > 1
@@ -187,6 +187,18 @@
                   .join("")}
               </ul>
             </div>
+
+            ${
+              project.sourceUrl
+                ? `<div class="deliverables-card">
+                    <h3>Original Write-Up</h3>
+                    <p style="font-size:0.86rem; margin-bottom:0.85rem;">Published on the engineering portfolio archive.</p>
+                    <a class="btn btn-secondary btn-sm" style="width:100%;" href="${escapeHtml(project.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+                      View Source Article ↗
+                    </a>
+                  </div>`
+                : ""
+            }
           </aside>
         </div>
 

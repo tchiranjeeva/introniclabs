@@ -1,0 +1,41 @@
+/* Change these colours to restyle the whole site */
+:root {
+  --board: #0d3b3a;
+  --copper: #e0a458;
+  --silk: #f3f7f6;
+  --paper: #ffffff;
+  --ink: #142625;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font: 17px/1.6 "IBM Plex Sans", sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2, .logo, dt { font-family: "Chakra Petch", sans-serif; line-height: 1.15; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 6vw; background: var(--board); }
+.logo { color: var(--silk); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { color: var(--silk); text-decoration: none; }
+nav a:hover { color: var(--copper); }
+#menu { display: none; }
+
+section { padding: 4rem 6vw; }
+h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+.hero { background: var(--board) linear-gradient(var(--copper), var(--copper)) left 6vw bottom 2rem / 40% 3px no-repeat; color: var(--silk); padding-block: 6rem; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 16ch; }
+.hero p { margin: 1rem 0 2rem; max-width: 45ch; }
+.button { display: inline-block; background: var(--copper); color: var(--ink); padding: .8rem 1.6rem; font-weight: 500; text-decoration: none; }
+
+dl div { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; padding: 1.2rem 0; border-top: 2px solid var(--board); }
+dt { font-size: 1.3rem; }
+#process { background: var(--silk); }
+ol { padding-left: 1.3rem; }
+li { margin-bottom: .7rem; }
+#contact p { margin-bottom: 1.5rem; }
+footer { padding: 2rem 6vw; background: var(--board); color: var(--silk); }
+
+@media (max-width: 640px) {
+  #menu { display: block; background: none; color: var(--silk); border: 1px solid var(--silk); padding: .4rem .8rem; font: inherit; }
+  nav { display: none; width: 100%; flex-direction: column; }
+  nav.open { display: flex; }
+  dl div { grid-template-columns: 1fr; gap: .3rem; }
+}
